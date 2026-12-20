@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* TradingView signature colors (resueltas por tema en :root/.dark/.light) */
+  --color-tv-bg: var(--tv-bg);
+  --color-tv-panel: var(--tv-panel);
+  --color-tv-panel-hover: var(--tv-panel-hover);
+  --color-tv-border: var(--tv-border);
+  --color-tv-text: var(--tv-text);
+  --color-tv-text-muted: var(--tv-text-muted);
+  --color-tv-text-dim: var(--tv-text-dim);
+  --color-tv-green: var(--tv-green);
+  --color-tv-red: var(--tv-red);
+  --color-tv-blue: var(--tv-blue);
+  --color-tv-yellow: var(--tv-yellow);
+  --color-tv-purple: var(--tv-purple);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+}
+
+:root,
+.dark {
+  color-scheme: dark;
+  --tv-bg: #131722;
+  --tv-panel: #1e222d;
+  --tv-panel-hover: #2a2e39;
+  --tv-border: #2a2e39;
+  --tv-text: #d1d4dc;
+  --tv-text-muted: #787b86;
+  --tv-text-dim: #50535e;
+  --tv-green: #26a69a;
+  --tv-red: #ef5350;
+  --tv-blue: #2962ff;
+  --tv-yellow: #ffb74d;
+  --tv-purple: #ab47bc;
+  --tv-grid: #1e222d;
+  --tv-scrollbar: #2a2e39;
+  --tv-scrollbar-hover: #363a45;
+
+  --background: var(--tv-bg);
+  --foreground: var(--tv-text);
+  --card: var(--tv-panel);
+  --card-foreground: var(--tv-text);
+  --popover: var(--tv-panel);
+  --popover-foreground: var(--tv-text);
+  --primary: var(--tv-blue);
+  --primary-foreground: #ffffff;
+  --secondary: var(--tv-panel-hover);
+  --secondary-foreground: var(--tv-text);
+  --muted: var(--tv-panel);
+  --muted-foreground: var(--tv-text-muted);
+  --accent: var(--tv-panel-hover);
+  --accent-foreground: var(--tv-text);
+  --destructive: var(--tv-red);
+  --border: var(--tv-border);
+  --input: var(--tv-border);
+  --ring: var(--tv-blue);
+  --radius: 0.375rem;
+}
+
+.light {
+  color-scheme: light;
+  --tv-bg: #ffffff;
+  --tv-panel: #f7f8fa;
+  --tv-panel-hover: #eceff3;
+  --tv-border: #d9dde5;
+  --tv-text: #131722;
+  --tv-text-muted: #5d626e;
+  --tv-text-dim: #8b909c;
+  --tv-green: #089981;
+  --tv-red: #f23645;
+  --tv-blue: #2962ff;
+  --tv-yellow: #e69100;
+  --tv-purple: #8e5bd0;
+  --tv-grid: #eef0f4;
+  --tv-scrollbar: #d9dde5;
+  --tv-scrollbar-hover: #b9bec9;
+
+  --background: var(--tv-bg);
+  --foreground: var(--tv-text);
+  --card: var(--tv-panel);
+  --card-foreground: var(--tv-text);
+  --popover: #ffffff;
+  --popover-foreground: var(--tv-text);
+  --primary: var(--tv-blue);
+  --primary-foreground: #ffffff;
+  --secondary: var(--tv-panel-hover);
+  --secondary-foreground: var(--tv-text);
+  --muted: var(--tv-panel);
+  --muted-foreground: var(--tv-text-muted);
+  --accent: var(--tv-panel-hover);
+  --accent-foreground: var(--tv-text);
+  --destructive: var(--tv-red);
+  --border: var(--tv-border);
+  --input: var(--tv-border);
+  --ring: var(--tv-blue);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  html {
+    @apply font-sans;
+  }
+
+  /* Custom scrollbar — thin, TV-like */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--tv-bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--tv-scrollbar);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--tv-scrollbar-hover);
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
